@@ -2,6 +2,8 @@
   "name": "frontend",
   "private": true,
   "version": "0.0.0",
+  "license": "SEE LICENSE IN ../LICENSE.md",
+  "author": "Kittipoom Naknut",
   "type": "module",
   "scripts": {
     "dev": "vite",

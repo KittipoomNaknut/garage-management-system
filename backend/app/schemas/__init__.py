@@ -1,6 +1,6 @@
 from datetime import datetime, date
 from typing import Optional, List
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 from ..models.job_order import JobStatus
 
 Money = Field(default=None, ge=0)
@@ -31,8 +31,7 @@ class CustomerUpdate(CustomerBase):
 class CustomerOut(CustomerBase):
     id:         int
     created_at: Optional[datetime] = None
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 # ─── Vehicle ─────────────────────────────────────────────────────────────────
@@ -60,8 +59,7 @@ class VehicleOut(VehicleBase):
     id:         int
     created_at: Optional[datetime] = None
     customer:   Optional[CustomerOut] = None
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 # ─── Technician ──────────────────────────────────────────────────────────────
@@ -84,8 +82,7 @@ class TechnicianUpdate(TechnicianBase):
 
 class TechnicianOut(TechnicianBase):
     id:         int
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 # ─── Job Order ───────────────────────────────────────────────────────────────
@@ -147,8 +144,7 @@ class JobOrderOut(BaseModel):
     created_at:         Optional[datetime] = None
     # Nested
     vehicle:            Optional[VehicleOut] = None
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 # ─── Photo ───────────────────────────────────────────────────────────────────
@@ -164,8 +160,7 @@ class PhotoOut(BaseModel):
     taken_at:       Optional[datetime] = None
     uploaded_by:    Optional[str] = None
     url:            Optional[str] = None   # computed field
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 # ─── LaborItem ───────────────────────────────────────────────────────────────
@@ -196,8 +191,7 @@ class LaborItemOut(BaseModel):
     side:           Optional[str] = None
     sort_order:     int = 0
     note:           Optional[str] = None
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 # ─── Parts ───────────────────────────────────────────────────────────────────
@@ -233,8 +227,7 @@ class PartItemOut(BaseModel):
     damage_level:   Optional[str] = None
     side:           Optional[str] = None
     note:           Optional[str] = None
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 # ─── Config ──────────────────────────────────────────────────────────────────
@@ -247,5 +240,4 @@ class ConfigOut(BaseModel):
     key:            str
     value:          Optional[str] = None
     description:    Optional[str] = None
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
