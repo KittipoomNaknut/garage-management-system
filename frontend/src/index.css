@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { font-family: 'Sarabun', sans-serif; }
+  body { background-color: #f5f4f4; color: #1a1a1a; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #f5f4f4; }
+  ::-webkit-scrollbar-thumb { background: #ddd; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #c10d0d; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-brand-700 hover:bg-brand-800 text-white font-semibold px-4 py-2 rounded-lg
+           transition-all duration-150 shadow-brand hover:shadow-lift active:scale-95;
+  }
+  .btn-secondary {
+    @apply bg-white hover:bg-gray-50 text-gray-700 font-medium px-4 py-2 rounded-lg
+           border border-garage-border transition-all duration-150 shadow-card active:scale-95;
+  }
+  .btn-ghost {
+    @apply hover:bg-brand-50 text-gray-600 hover:text-brand-700 font-medium px-3 py-2
+           rounded-lg transition-all duration-150;
+  }
+  .card {
+    @apply bg-garage-surface rounded-xl shadow-card border border-garage-border;
+  }
+  .input {
+    @apply w-full border border-garage-border rounded-lg px-3 py-2 text-sm
+           focus:outline-none focus:ring-2 focus:ring-brand-700/30 focus:border-brand-700
+           transition-all duration-150 bg-white;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+}
