@@ -5,17 +5,12 @@ import { format } from 'date-fns'
 import { th } from 'date-fns/locale'
 import Plate from '../ui/Plate'
 import { jobOrdersApi } from '../../api'
-import { JOB_STATUS, daysInYard, OVERDUE_DAYS } from '../../utils/constants'
+import { JOB_STATUS, NEXT_STATUS, daysInYard, OVERDUE_DAYS } from '../../utils/constants'
+import { useToast } from '../../hooks/useToast'
 
-const NEXT_STATUS = {
-  waiting_inspect: 'waiting_parts',
-  waiting_parts:   'in_progress',
-  in_progress:     'waiting_pickup',
-  waiting_pickup:  'completed',
-}
-
-export default function JobCard({ job, onStatusChange }) {
+export default function JobCard({ job, index = 0, onStatusChange }) {
   const navigate = useNavigate()
+  const toast = useToast()
   const [moving, setMoving] = useState(false)
   const v = job.vehicle || {}
   const nextStatus = NEXT_STATUS[job.status]
@@ -30,7 +25,10 @@ export default function JobCard({ job, onStatusChange }) {
     setMoving(true)
     try {
       await jobOrdersApi.updateStatus(job.id, nextStatus)
+      toast(`ย้าย ${v.license_plate || job.job_no} ไป "${nextLabel}" แล้ว`)
       onStatusChange?.()
+    } catch {
+      toast('ย้ายไม่สำเร็จ ลองอีกครั้ง')
     } finally {
       setMoving(false)
     }
@@ -43,50 +41,47 @@ export default function JobCard({ job, onStatusChange }) {
       onClick={open}
       onKeyDown={e => { if (e.key === 'Enter') open() }}
       aria-label={`งาน ${job.job_no} ทะเบียน ${v.license_plate || '-'}`}
-      className="group card p-4 cursor-pointer transition-[box-shadow,transform] duration-300 ease-out
-                 hover:shadow-lift hover:-translate-y-px"
+      style={{ animationDelay: `${index * 50}ms` }}
+      className={`group bg-white rounded-xl p-3.5 cursor-pointer animate-rise shadow-card
+                  transition-all duration-200 hover:-translate-y-1 hover:shadow-lift active:scale-[0.99]
+                  ${moving ? 'opacity-50 scale-[0.98]' : ''}`}
     >
       <div className="flex items-start justify-between gap-2">
         <Plate number={v.license_plate} province={v.province_reg} size="sm" />
-        <p className="text-right leading-none" title={`อยู่ในอู่ ${days} วัน`}>
-          <span className={`numeral text-[26px] ${overdue ? 'text-red-700' : 'text-gray-900'}`}>{days}</span>
-          <span className={`block text-[10px] uppercase tracking-label mt-1 ${overdue ? 'text-red-700' : 'text-gray-500'}`}>
-            {overdue ? 'วัน · ค้าง' : 'วัน'}
-          </span>
-        </p>
+        <span className={`badge ${overdue ? 'bg-red-50 text-red-600' : 'bg-gray-100 text-gray-600'}`}
+              title={`อยู่ในอู่ ${days} วัน`}>
+          {days} วัน
+        </span>
       </div>
 
-      <p className="mt-4 font-serif text-[17px] leading-snug text-gray-950 truncate">
+      <p className="mt-3 font-medium text-gray-900 truncate">
         {[v.brand, v.model].filter(Boolean).join(' ') || 'ไม่ระบุรุ่น'}
-        {v.year && <span className="text-gray-400"> {v.year}</span>}
+        {v.year && <span className="font-normal text-gray-400"> {v.year}</span>}
       </p>
-      <p className="mt-0.5 text-xs text-gray-500 truncate">
+      <p className="text-xs text-gray-500 truncate">
         {v.color ? `สี${v.color}` : 'ไม่ระบุสี'}
-        {job.date_in && ` · รับเข้า ${format(new Date(job.date_in), 'd MMM', { locale: th })}`}
+        {job.date_in && ` · รับ ${format(new Date(job.date_in), 'd MMM', { locale: th })}`}
       </p>
 
       {job.insurance_company && (
         <p className="mt-2 flex items-center gap-1.5 text-xs text-gray-600 truncate">
-          <ShieldCheck size={12} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-brand-700" />
+          <ShieldCheck size={13} aria-hidden="true" className="shrink-0 text-gray-400" />
           <span className="truncate">{job.insurance_company}</span>
         </p>
       )}
 
-      <div className="flex items-center justify-between mt-4 pt-3 border-t border-gray-200">
-        <span className="font-mono text-[11px] text-gray-500">{job.job_no}</span>
-        {nextLabel && (
-          <button
-            onClick={handleAdvance}
-            disabled={moving}
-            className="inline-flex items-center gap-1 h-8 -mr-1 px-1 text-xs text-brand-700 hover:text-gray-950
-                       underline-offset-4 hover:underline transition-colors duration-200 disabled:opacity-50"
-            aria-label={`ส่งต่อไปขั้น ${nextLabel}`}
-          >
-            {nextLabel}
-            <ArrowRight size={12} strokeWidth={1.5} aria-hidden="true" />
-          </button>
-        )}
-      </div>
+      {nextLabel && (
+        <button
+          onClick={handleAdvance}
+          disabled={moving}
+          className="mt-3 w-full h-9 rounded-lg bg-gray-50 group-hover:bg-brand-400 text-gray-700 group-hover:text-gray-950
+                     text-sm font-medium flex items-center justify-center gap-1.5 transition-colors duration-200 disabled:opacity-50"
+          aria-label={`ส่งต่อไปขั้น ${nextLabel}`}
+        >
+          ส่งต่อ: {nextLabel}
+          <ArrowRight size={14} aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5" />
+        </button>
+      )}
     </article>
   )
 }

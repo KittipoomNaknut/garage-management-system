@@ -1,103 +1,78 @@
 /** @type {import('tailwindcss').Config} */
 
-// "Ivory & Ink" — the palette of a coachbuilder's brochure:
-// ivory paper, ink-black type, bronze/champagne for detail, oxblood only for warnings.
-// gray / red / brand are overridden on purpose so every existing utility in the pages picks up the theme.
-const stone = {
-  50:  "#FAF8F4",
-  100: "#F3EFE7",
-  200: "#E6E0D4",
-  300: "#CFC7B8",
-  400: "#8C8476",   // icons & large text only (3.6:1 on surface)
-  500: "#6E675B",
-  600: "#57514A",
-  700: "#403B35",
-  800: "#2A2622",
-  900: "#1A1714",
-  950: "#11100E",
+// Charcoal + one bright yellow. Yellow is for fills (with dark text), never for text on white.
+const charcoal = {
+  50:  "#F7F7F8",
+  100: "#EFEFF1",
+  200: "#E2E2E6",
+  300: "#C9C9CF",
+  400: "#8E8E96",
+  500: "#6B6B73",
+  600: "#55555C",
+  700: "#3F3F45",
+  800: "#2C2C31",
+  900: "#202024",
+  950: "#151518",
 }
 
-const bronze = {
-  50:  "#FBF7EE",
-  100: "#F4EBD6",
-  200: "#E8D6AE",
-  300: "#D8BC82",
-  400: "#C6A15C",   // champagne — on ink only
-  500: "#B08A45",
-  600: "#977437",
-  700: "#7D5F2C",   // bronze — text / fills with white (5.9:1)
-  800: "#634B24",
-  900: "#4B391C",
+const yellow = {
+  50:  "#FFF9E5",
+  100: "#FFF1BF",
+  200: "#FFE58A",
+  300: "#FFD84D",
+  400: "#FFC81F",   // primary fill — dark text on it (12:1)
+  500: "#F5B800",
+  600: "#D29C00",
+  700: "#8F6A00",   // when yellow must be text on white (5.0:1)
+  800: "#6B4F00",
+  900: "#4A3700",
 }
-
-const oxblood = {
-  50:  "#FBF1EF",
-  100: "#F5DEDA",
-  200: "#EBBBB3",
-  300: "#DB8F84",
-  400: "#C8655A",
-  500: "#B2453B",
-  600: "#9C3229",
-  700: "#852820",
-  800: "#6C211B",
-  900: "#561C17",
-}
-
-// Tailwind's stock blue/green/amber/purple are re-tuned to heritage paint colours,
-// so the few semantic colours left in the pages (info, success, notice) sit with the palette.
-const midnight = { 50: "#EEF1F6", 100: "#DCE3EE", 200: "#B9C6DC", 300: "#8EA2C4", 400: "#6680AC", 500: "#46629A", 600: "#36528A", 700: "#2E4A7D", 800: "#253C66", 900: "#1D2F50" }
-const racing   = { 50: "#EDF3EF", 100: "#D8E6DD", 200: "#B2CDBC", 300: "#85AE95", 400: "#5E8F72", 500: "#437659", 600: "#36664C", 700: "#2F5D46", 800: "#264B39", 900: "#1E3B2D" }
-const ochre    = { 50: "#F9F3E6", 100: "#F1E4C6", 200: "#E4CB92", 300: "#D4AE5E", 400: "#C3963B", 500: "#B08128", 600: "#9A6E1E", 700: "#8A6418", 800: "#6E4F14", 900: "#573E10" }
-const aubergine = { 50: "#F4F0F4", 100: "#E7DEE7", 200: "#CDBDCD", 300: "#AE96AE", 400: "#8F708F", 500: "#775777", 600: "#654865", 700: "#573E57", 800: "#463246", 900: "#382838" }
 
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
       colors: {
-        gray:  stone,
-        brand: bronze,
-        red:   oxblood,
-        blue: midnight, sky: midnight, indigo: midnight,
-        green: racing, emerald: racing,
-        amber: ochre, orange: ochre, yellow: ochre,
-        purple: aubergine, violet: aubergine,
+        gray:  charcoal,
+        brand: yellow,
         garage: {
-          bg:      "#F6F3EC",   // ivory paper
-          surface: "#FFFDF9",   // warm white
-          border:  "#E6E0D4",
-          muted:   "#6E675B",
-          text:    "#1A1714",
-          chrome:  "#15130F",   // ink — sidebar / mobile header
-          ivory:   "#EDE6D8",   // text on ink
+          bg:      "#F4F4F6",
+          surface: "#FFFFFF",
+          border:  "#E2E2E6",
+          muted:   "#6B6B73",
+          text:    "#202024",
+          chrome:  "#202024",
         },
         status: {
-          inspect: "#5E6670",   // gunmetal
-          parts:   "#8A6418",   // ochre
-          repair:  "#2E4A7D",   // midnight blue
-          pickup:  "#2F5D46",   // racing green
+          inspect: "#64748B",
+          parts:   "#C2410C",
+          repair:  "#2563EB",
+          pickup:  "#15803D",
         },
       },
       fontFamily: {
-        sans:    ["'IBM Plex Sans Thai'", "system-ui", "sans-serif"],
-        serif:   ["'Trirong'", "'IBM Plex Sans Thai'", "serif"],
-        display: ["'Trirong'", "'IBM Plex Sans Thai'", "serif"],
-        plate:   ["'Bai Jamjuree'", "'IBM Plex Sans Thai'", "sans-serif"],
-        mono:    ["'IBM Plex Mono'", "ui-monospace", "monospace"],
+        sans:  ["'Prompt'", "system-ui", "sans-serif"],
+        plate: ["'Bai Jamjuree'", "'Prompt'", "sans-serif"],
+        mono:  ["'IBM Plex Mono'", "ui-monospace", "monospace"],
       },
       borderRadius: {
-        lg:   "4px",
-        xl:   "6px",
-        "2xl": "8px",
-        "3xl": "10px",
+        lg:   "10px",
+        xl:   "14px",
+        "2xl": "20px",
+        "3xl": "28px",
       },
       boxShadow: {
-        card:  "0 1px 2px rgba(26,23,20,0.04), 0 12px 32px -20px rgba(26,23,20,0.18)",
-        lift:  "0 2px 4px rgba(26,23,20,0.05), 0 20px 40px -20px rgba(26,23,20,0.30)",
-        brand: "none",
+        card:  "0 1px 2px rgba(21,21,24,0.04), 0 4px 16px -6px rgba(21,21,24,0.08)",
+        lift:  "0 2px 4px rgba(21,21,24,0.04), 0 18px 40px -12px rgba(21,21,24,0.22)",
+        brand: "0 8px 20px -8px rgba(245,184,0,0.65)",
       },
-      letterSpacing: {
-        label: "0.18em",
+      keyframes: {
+        rise:  { from: { opacity: 0, transform: "translateY(12px)" }, to: { opacity: 1, transform: "none" } },
+        toast: { from: { opacity: 0, transform: "translate(-50%, 16px)" }, to: { opacity: 1, transform: "translate(-50%, 0)" } },
+      },
+      animation: {
+        rise:  "rise 500ms cubic-bezier(0.2,0.8,0.2,1) both",
+        toast: "toast 300ms cubic-bezier(0.2,0.8,0.2,1) both",
       },
     },
   },

@@ -72,8 +72,8 @@ export default function MobileUploadPage() {
 
   // ─── Loading ──────────────────────────────────────────────────
   if (loading) return (
-    <div style={{ minHeight: '100dvh' }} className="flex items-center justify-center bg-garage-chrome">
-      <Loader2 size={32} className="animate-spin text-white/70" aria-label="กำลังโหลด" />
+    <div style={{ minHeight: '100dvh' }} className="flex items-center justify-center bg-gray-900">
+      <Loader2 size={32} className="animate-spin text-brand-400" aria-label="กำลังโหลด" />
     </div>
   )
 
@@ -96,10 +96,10 @@ export default function MobileUploadPage() {
     <div style={{ minHeight: '100dvh' }} className="bg-garage-bg flex flex-col">
 
       {/* ── Header: the car this upload belongs to ─────────── */}
-      <header className="relative overflow-hidden bg-garage-chrome bg-perforated text-garage-ivory px-5 pt-5 pb-6 shrink-0">
+      <header className="relative overflow-hidden bg-gray-900 text-white px-5 pt-5 pb-6 shrink-0">
         <CarProfile className="absolute -right-8 bottom-2 w-60 text-brand-400/30" strokeWidth={1.25} />
         <div className="relative max-w-lg mx-auto">
-          <p className="text-[10.5px] uppercase tracking-label text-brand-400 truncate">
+          <p className="text-xs font-medium text-brand-400 truncate">
             {shop?.shop_name || 'Auto Repair Service'}
           </p>
           <div className="mt-3 flex items-center gap-3">
@@ -117,7 +117,7 @@ export default function MobileUploadPage() {
         {/* Step 1 */}
         <section aria-labelledby="step-type">
           <h2 id="step-type" className="flex items-center gap-2 text-sm font-sans font-semibold text-gray-900 mb-2.5">
-            <span className="numeral w-5 h-5 rounded bg-gray-900 text-white text-xs grid place-items-center">1</span>
+            <span className="w-6 h-6 rounded-full bg-brand-400 text-gray-950 text-xs font-semibold grid place-items-center">1</span>
             เลือกประเภทรูป
           </h2>
           <div role="radiogroup" aria-labelledby="step-type" className="grid grid-cols-2 gap-2">
@@ -143,12 +143,12 @@ export default function MobileUploadPage() {
         {/* Step 2 */}
         <section aria-labelledby="step-shoot" className="space-y-2.5">
           <h2 id="step-shoot" className="flex items-center gap-2 text-sm font-sans font-semibold text-gray-900">
-            <span className="numeral w-5 h-5 rounded bg-gray-900 text-white text-xs grid place-items-center">2</span>
+            <span className="w-6 h-6 rounded-full bg-brand-400 text-gray-950 text-xs font-semibold grid place-items-center">2</span>
             ถ่ายหรือเลือกรูป
           </h2>
           <button
             onClick={() => cameraRef.current?.click()}
-            className="w-full h-16 rounded-xl bg-gray-900 active:bg-gray-800 text-garage-ivory shadow-[inset_0_-2px_0_0_#C6A15C]
+            className="w-full h-16 rounded-xl bg-brand-400 active:bg-brand-500 text-gray-950 shadow-brand
                        flex items-center justify-center gap-3 text-base font-semibold transition-colors"
           >
             <Camera size={24} strokeWidth={1.8} aria-hidden="true" />
@@ -188,7 +188,7 @@ export default function MobileUploadPage() {
 
         {queue.length > 0 && (
           <section aria-label="รูปที่ส่งในรอบนี้">
-            <p className="eyebrow mb-2">This session</p>
+            <p className="eyebrow mb-2">รูปที่ส่งในรอบนี้</p>
             <div className="grid grid-cols-3 gap-1.5">
               {queue.map(item => (
                 <div key={item.id} className="relative aspect-square rounded-md overflow-hidden bg-gray-200">

@@ -1,5 +1,10 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { ShopProvider } from './contexts/ShopContext'
+import ToastProvider from './components/ui/ToastProvider'
+import ModesPage from './pages/ModesPage'
+import TechModePage from './pages/TechModePage'
+import DisplayModePage from './pages/DisplayModePage'
+import WelcomePage from './pages/WelcomePage'
 import Layout from './components/layout/Layout'
 import DashboardPage from './pages/DashboardPage'
 import NewJobPage from './pages/NewJobPage'
@@ -16,10 +21,15 @@ import DocumentsPage from './pages/DocumentsPage'
 export default function App() {
   return (
     <ShopProvider>
+    <ToastProvider>
     <BrowserRouter>
       <Routes>
         {/* Mobile upload — no Layout wrapper */}
         <Route path="/mobile/:jobId" element={<MobileUploadPage />} />
+        <Route path="/welcome" element={<WelcomePage />} />
+        <Route path="/modes"   element={<ModesPage />} />
+        <Route path="/tech"    element={<TechModePage />} />
+        <Route path="/display" element={<DisplayModePage />} />
 
         <Route path="/" element={<Layout />}>
           <Route index              element={<DashboardPage />} />
@@ -36,6 +46,7 @@ export default function App() {
         </Route>
       </Routes>
     </BrowserRouter>
+    </ToastProvider>
     </ShopProvider>
   )
 }

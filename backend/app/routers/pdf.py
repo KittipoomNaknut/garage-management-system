@@ -71,7 +71,7 @@ def register_fonts():
 
 # ─── Styles ───────────────────────────────────────────────────────────────────
 
-RED   = colors.HexColor("#7D5F2C")   # bronze accent (matches app theme)
+RED   = colors.HexColor("#202024")   # charcoal accent (matches app theme)
 GRAY  = colors.HexColor("#6b7280")
 LGRAY = colors.HexColor("#f3f4f6")
 BLACK = colors.black
