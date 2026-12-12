@@ -71,7 +71,7 @@ def register_fonts():
 
 # ─── Styles ───────────────────────────────────────────────────────────────────
 
-RED   = colors.HexColor("#b91c1c")
+RED   = colors.HexColor("#C42119")
 GRAY  = colors.HexColor("#6b7280")
 LGRAY = colors.HexColor("#f3f4f6")
 BLACK = colors.black

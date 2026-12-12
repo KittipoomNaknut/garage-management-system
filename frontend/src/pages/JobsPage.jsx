@@ -1,11 +1,12 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Search, RefreshCw, Plus, Calendar, Car, User, AlertTriangle } from 'lucide-react'
+import { Search, RefreshCw, Calendar, Car, User, AlertTriangle } from 'lucide-react'
 import { format } from 'date-fns'
 import { th } from 'date-fns/locale'
 import { jobOrdersApi } from '../api'
 import StatusBadge from '../components/ui/StatusBadge'
 import { JOB_STATUS } from '../utils/constants'
+import Plate from '../components/ui/Plate'
 
 const STATUS_TABS = [
   { key: '',                label: 'ทั้งหมด' },
@@ -72,12 +73,8 @@ export default function JobsPage() {
           )}
         </form>
         <div className="flex items-center gap-2">
-          <button onClick={fetchJobs} disabled={loading} className="btn-secondary p-2">
-            <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
-          </button>
-          <button onClick={() => navigate('/jobs/new')} className="btn-primary flex items-center gap-2 text-sm py-2">
-            <Plus size={14} strokeWidth={2.5} />
-            รับรถใหม่
+          <button onClick={fetchJobs} disabled={loading} className="btn-secondary h-9 w-9 p-0" aria-label="อัปเดตรายการ">
+            <RefreshCw size={14} className={loading ? 'animate-spin' : ''} aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -149,8 +146,8 @@ export default function JobsPage() {
                       <span className="font-mono text-xs text-garage-muted">{job.job_no}</span>
                     </td>
                     <td className="px-4 py-3">
-                      <p className="font-bold tracking-wide text-gray-800">{v.license_plate || '—'}</p>
-                      <p className="text-xs text-garage-muted">
+                      <Plate number={v.license_plate} province={v.province_reg} size="sm" />
+                      <p className="text-xs text-garage-muted mt-1">
                         {[v.brand, v.model, v.year].filter(Boolean).join(' ')}
                         {v.color && ` · ${v.color}`}
                       </p>

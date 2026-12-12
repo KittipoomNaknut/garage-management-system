@@ -10,6 +10,7 @@ import PhotoSection from '../components/job/PhotoSection'
 import ReceiptSection from '../components/job/ReceiptSection'
 import QRModal from '../components/job/QRModal'
 import { JOB_STATUS } from '../utils/constants'
+import Plate from '../components/ui/Plate'
 
 const NEXT_STATUS = {
   waiting_inspect: 'waiting_parts',
@@ -182,8 +183,10 @@ export default function JobDetailPage() {
       {/* Vehicle */}
       <CardSection icon={Car} title="ข้อมูลรถ">
         <div className="grid grid-cols-2 gap-3">
-          <InfoRow label="ทะเบียน" value={v.license_plate} mono />
-          <InfoRow label="จังหวัดที่จด" value={v.province_reg} />
+          <div>
+            <p className="text-xs text-garage-muted mb-1">ทะเบียน</p>
+            <Plate number={v.license_plate} province={v.province_reg} />
+          </div>
           <InfoRow label="ยี่ห้อ / รุ่น"
             value={[v.brand, v.model, v.sub_model].filter(Boolean).join(' ') || null} />
           <InfoRow label="ปี" value={v.year} />

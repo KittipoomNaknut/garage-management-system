@@ -4,6 +4,7 @@ import { Search, Plus, RefreshCw, Pencil, AlertTriangle, Car } from 'lucide-reac
 import { vehiclesApi, customersApi } from '../api'
 import Modal from '../components/ui/Modal'
 import CustomerSection from '../components/job/CustomerSection'
+import Plate from '../components/ui/Plate'
 
 const EMPTY_FORM = {
   license_plate: '', brand: '', model: '', sub_model: '',
@@ -225,8 +226,7 @@ export default function VehiclesPage() {
                   onClick={() => navigate(`/vehicles/${v.id}`)}
                   className="hover:bg-gray-50 transition-colors cursor-pointer">
                   <td className="px-4 py-3">
-                    <p className="font-bold tracking-wide text-gray-800 font-mono">{v.license_plate}</p>
-                    {v.province_reg && <p className="text-xs text-garage-muted">{v.province_reg}</p>}
+                    <Plate number={v.license_plate} province={v.province_reg} size="sm" />
                   </td>
                   <td className="px-4 py-3">
                     <p className="text-gray-800">

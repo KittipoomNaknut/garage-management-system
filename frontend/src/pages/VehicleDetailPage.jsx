@@ -10,6 +10,7 @@ import { vehiclesApi, customersApi, jobOrdersApi, photosApi } from '../api'
 import StatusBadge from '../components/ui/StatusBadge'
 import PhotoLightbox from '../components/job/PhotoLightbox'
 import { PHOTO_TYPE_LABELS, JOB_STATUS } from '../utils/constants'
+import Plate from '../components/ui/Plate'
 
 const fmt = (n) => Number(n || 0).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
@@ -224,14 +225,8 @@ export default function VehicleDetailPage() {
         </button>
         <div className="flex-1">
           <div className="flex items-center gap-3 flex-wrap">
-            <h1 className="font-mono font-bold text-2xl text-gray-900 tracking-wider">
-              {vehicle.license_plate}
-            </h1>
-            {vehicle.province_reg && (
-              <span className="text-xs text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full">
-                {vehicle.province_reg}
-              </span>
-            )}
+            <h1 className="sr-only">ทะเบียน {vehicle.license_plate}</h1>
+            <Plate number={vehicle.license_plate} province={vehicle.province_reg} size="lg" />
           </div>
           <p className="text-sm text-gray-500 mt-0.5">
             {[vehicle.brand, vehicle.model, vehicle.sub_model].filter(Boolean).join(' ')}

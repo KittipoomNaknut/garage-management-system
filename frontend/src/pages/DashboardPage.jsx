@@ -1,20 +1,13 @@
 import { useState, useEffect, useCallback } from 'react'
-import { Car, Wrench, CheckCircle2, Clock, RefreshCw, AlertTriangle } from 'lucide-react'
+import { RefreshCw, AlertTriangle } from 'lucide-react'
 import { jobOrdersApi } from '../api'
 import KanbanColumn from '../components/dashboard/KanbanColumn'
-import { ACTIVE_STATUSES, JOB_STATUS } from '../utils/constants'
-
-const STAT_COLS = [
-  { key: 'waiting_inspect', icon: Clock,         color: 'text-amber-500',   bg: 'bg-amber-50' },
-  { key: 'waiting_parts',   icon: AlertTriangle,  color: 'text-blue-500',    bg: 'bg-blue-50' },
-  { key: 'in_progress',     icon: Wrench,         color: 'text-orange-500',  bg: 'bg-orange-50' },
-  { key: 'waiting_pickup',  icon: CheckCircle2,   color: 'text-emerald-500', bg: 'bg-emerald-50' },
-]
+import { ACTIVE_STATUSES, JOB_STATUS, daysInYard, OVERDUE_DAYS } from '../utils/constants'
 
 export default function DashboardPage() {
-  const [jobs, setJobs]         = useState([])
-  const [loading, setLoading]   = useState(true)
-  const [error, setError]       = useState(null)
+  const [jobs, setJobs]           = useState([])
+  const [loading, setLoading]     = useState(true)
+  const [error, setError]         = useState(null)
   const [refreshAt, setRefreshAt] = useState(Date.now())
 
   const fetchJobs = useCallback(async () => {
@@ -23,8 +16,8 @@ export default function DashboardPage() {
       setError(null)
       const res = await jobOrdersApi.listActive()
       setJobs(res.data)
-    } catch (e) {
-      setError('ไม่สามารถเชื่อมต่อ Backend ได้ — ตรวจสอบว่า FastAPI กำลังรันอยู่')
+    } catch {
+      setError('เชื่อมต่อระบบหลักไม่ได้ — ลองปิดแล้วเปิดโปรแกรมใหม่')
     } finally {
       setLoading(false)
     }
@@ -32,83 +25,88 @@ export default function DashboardPage() {
 
   useEffect(() => { fetchJobs() }, [fetchJobs, refreshAt])
 
-  // group jobs by status
   const grouped = ACTIVE_STATUSES.reduce((acc, s) => {
     acc[s] = jobs.filter(j => j.status === s)
     return acc
   }, {})
-
-  const totalActive = jobs.length
+  const total   = jobs.length
+  const overdue = jobs.filter(j => daysInYard(j) > OVERDUE_DAYS).length
 
   return (
-    <div className="space-y-5">
-
-      {/* Error banner */}
+    <div className="space-y-6">
       {error && (
-        <div className="card border-brand-200 bg-brand-50 px-4 py-3 flex items-center gap-3 text-brand-700">
-          <AlertTriangle size={16} />
+        <div role="alert" className="card border-brand-200 bg-brand-50 px-4 py-3 flex items-center gap-3 text-brand-800">
+          <AlertTriangle size={16} aria-hidden="true" />
           <span className="text-sm font-medium">{error}</span>
         </div>
       )}
 
-      {/* Stats row */}
-      <div className="grid grid-cols-4 gap-4">
-        {STAT_COLS.map(({ key, icon: Icon, color, bg }) => (
-          <div key={key} className="card px-4 py-4 flex items-center gap-4">
-            <div className={`w-10 h-10 rounded-xl ${bg} flex items-center justify-center`}>
-              <Icon size={20} className={color} />
-            </div>
-            <div>
-              <p className="text-2xl font-bold text-garage-text">{grouped[key]?.length ?? 0}</p>
-              <p className="text-xs text-garage-muted mt-0.5">{JOB_STATUS[key]?.label}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Kanban header */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <Car size={18} className="text-brand-700" />
-          <h2 className="font-bold text-garage-text">
-            รถในอู่ทั้งหมด
-            <span className="ml-2 text-sm font-semibold text-brand-700 bg-brand-50
-                             px-2 py-0.5 rounded-full border border-brand-100">
-              {totalActive} คัน
-            </span>
-          </h2>
+      {/* Instrument strip */}
+      <section aria-label="สรุปงานในอู่" className="card grid grid-cols-2 lg:grid-cols-[1.2fr_repeat(4,1fr)_1fr] divide-x divide-y lg:divide-y-0 divide-garage-border overflow-hidden">
+        <div className="px-5 py-4 bg-gray-950 text-white">
+          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-gray-400">In the yard</p>
+          <p className="mt-1 flex items-baseline gap-1.5">
+            <span className="numeral text-4xl">{loading ? '–' : total}</span>
+            <span className="text-sm text-gray-400">คัน</span>
+          </p>
+          <p className="text-xs text-gray-400 mt-0.5">รถที่อยู่ในอู่ตอนนี้</p>
         </div>
-        <button
-          onClick={() => setRefreshAt(Date.now())}
-          disabled={loading}
-          className="btn-secondary flex items-center gap-2 text-sm py-1.5"
-        >
-          <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
-          รีเฟรช
-        </button>
-      </div>
 
-      {/* Kanban board */}
-      {loading ? (
-        <div className="flex items-center justify-center py-20">
-          <div className="flex flex-col items-center gap-3">
-            <RefreshCw size={28} className="animate-spin text-brand-700" />
-            <p className="text-sm text-garage-muted">กำลังโหลดข้อมูล...</p>
-          </div>
+        {ACTIVE_STATUSES.map(key => {
+          const cfg = JOB_STATUS[key]
+          const n = grouped[key]?.length ?? 0
+          return (
+            <div key={key} className="px-5 py-4">
+              <p className={`font-mono text-[11px] uppercase tracking-[0.08em] ${cfg.text}`}>{cfg.code}</p>
+              <p className="numeral text-3xl text-gray-950 mt-1">{loading ? '–' : n}</p>
+              <p className="text-xs text-gray-500">{cfg.label}</p>
+              {/* share of the yard, like a bar on a cluster display */}
+              <div className="mt-3 h-1 rounded-full bg-gray-100 overflow-hidden" aria-hidden="true">
+                <div className={`h-full ${cfg.bar} transition-[width] duration-500 ease-out`}
+                     style={{ width: total ? `${(n / total) * 100}%` : 0 }} />
+              </div>
+            </div>
+          )
+        })}
+
+        <div className={`px-5 py-4 ${overdue ? 'bg-hatch' : ''}`}>
+          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-brand-800">Over {OVERDUE_DAYS} days</p>
+          <p className={`numeral text-3xl mt-1 ${overdue ? 'text-brand-800' : 'text-gray-950'}`}>{loading ? '–' : overdue}</p>
+          <p className="text-xs text-gray-500">ค้างเกิน {OVERDUE_DAYS} วัน</p>
         </div>
-      ) : (
-        <div className="flex gap-4 overflow-x-auto pb-4">
+      </section>
+
+      {/* Board */}
+      <section aria-labelledby="board-title" className="space-y-3">
+        <div className="flex items-end justify-between">
+          <div>
+            <p className="eyebrow">Service board</p>
+            <h2 id="board-title" className="text-lg font-semibold text-gray-950">บอร์ดงานซ่อม</h2>
+          </div>
+          <button
+            onClick={() => setRefreshAt(Date.now())}
+            disabled={loading}
+            className="btn-secondary text-sm h-9 px-3"
+          >
+            <RefreshCw size={14} className={loading ? 'animate-spin' : ''} aria-hidden="true" />
+            อัปเดต
+          </button>
+        </div>
+
+        <div className="overflow-x-auto pb-2">
+        <div className="grid grid-cols-4 gap-4 min-w-[1000px]">
           {ACTIVE_STATUSES.map(status => (
             <KanbanColumn
               key={status}
               status={status}
               jobs={grouped[status] || []}
+              loading={loading}
               onStatusChange={() => setRefreshAt(Date.now())}
             />
           ))}
         </div>
-      )}
-
+        </div>
+      </section>
     </div>
   )
 }

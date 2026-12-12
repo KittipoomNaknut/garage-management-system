@@ -1,71 +1,77 @@
 import { NavLink } from 'react-router-dom'
-import {
-  LayoutDashboard, Car, Users, Wrench,
-  FileText, Settings, ChevronRight, Hammer
-} from 'lucide-react'
+import { Gauge, Wrench, Car, Users, HardHat, FileText, Settings } from 'lucide-react'
 import { useShop } from '../../contexts/ShopContext'
+import { RimMark } from '../brand/Marks'
 
-const nav = [
-  { to: '/',           icon: LayoutDashboard, label: 'Dashboard',       end: true },
-  { to: '/jobs',       icon: Wrench,          label: 'งานซ่อม' },
-  { to: '/vehicles',   icon: Car,             label: 'รถยนต์' },
-  { to: '/customers',  icon: Users,           label: 'ลูกค้า' },
-  { to: '/technicians',icon: Hammer,          label: 'ช่าง' },
-  { to: '/documents',  icon: FileText,        label: 'เอกสาร' },
-  { to: '/settings',   icon: Settings,        label: 'ตั้งค่า' },
+const GROUPS = [
+  { label: 'Workshop', items: [
+    { to: '/',      icon: Gauge,  label: 'ภาพรวม', end: true },
+    { to: '/jobs',  icon: Wrench, label: 'งานซ่อม' },
+  ]},
+  { label: 'Records', items: [
+    { to: '/vehicles',    icon: Car,     label: 'รถยนต์' },
+    { to: '/customers',   icon: Users,   label: 'ลูกค้า' },
+    { to: '/technicians', icon: HardHat, label: 'ช่าง' },
+  ]},
+  { label: 'Office', items: [
+    { to: '/documents', icon: FileText, label: 'เอกสาร' },
+    { to: '/settings',  icon: Settings, label: 'ตั้งค่า' },
+  ]},
 ]
 
 export default function Sidebar() {
   const { shop } = useShop()
-  const shopName = shop?.shop_name || 'Auto Repair'
-  const [line1, line2] = shopName.includes(' ')
-    ? [shopName.substring(0, shopName.lastIndexOf(' ')), shopName.substring(shopName.lastIndexOf(' ') + 1)]
-    : [shopName, '']
+  const shopName = shop?.shop_name || 'Auto Repair Service'
 
   return (
-    <aside className="w-60 shrink-0 h-screen bg-white border-r border-garage-border flex flex-col">
-      {/* Logo */}
-      <div className="px-5 py-5 border-b border-garage-border">
+    <aside className="w-[232px] shrink-0 h-screen bg-garage-chrome bg-tread text-gray-300 flex flex-col">
+      {/* Identity */}
+      <div className="px-5 pt-6 pb-5">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-brand-700 flex items-center justify-center shadow-brand">
-            <Car size={18} className="text-white" strokeWidth={2.5} />
-          </div>
-          <div>
-            <p className="font-bold text-sm text-garage-text leading-tight">{line1}</p>
-            {line2 && <p className="text-xs text-brand-700 font-semibold">{line2}</p>}
+          <span className="w-9 h-9 shrink-0 rounded-lg bg-brand-700 text-white grid place-items-center">
+            <RimMark size={20} />
+          </span>
+          <div className="min-w-0">
+            <p className="font-display font-semibold text-[15px] text-white leading-tight truncate" title={shopName}>
+              {shopName}
+            </p>
+            <p className="text-[11px] text-gray-400 leading-tight mt-0.5">ระบบจัดการอู่ซ่อมรถ</p>
           </div>
         </div>
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
-        {nav.map(({ to, icon: Icon, label, end }) => (
-          <NavLink
-            key={to}
-            to={to}
-            end={end}
-            className={({ isActive }) =>
-              `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 group
-               ${isActive
-                 ? 'bg-brand-700 text-white shadow-brand'
-                 : 'text-gray-600 hover:bg-brand-50 hover:text-brand-700'
-               }`
-            }
-          >
-            {({ isActive }) => (
-              <>
-                <Icon size={17} strokeWidth={isActive ? 2.5 : 2} />
-                <span className="flex-1">{label}</span>
-                {isActive && <ChevronRight size={14} />}
-              </>
-            )}
-          </NavLink>
+      <nav className="flex-1 px-3 overflow-y-auto" aria-label="เมนูหลัก">
+        {GROUPS.map(group => (
+          <div key={group.label} className="mb-5">
+            <p className="px-3 mb-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-gray-500">{group.label}</p>
+            <ul className="space-y-px">
+              {group.items.map(({ to, icon: Icon, label, end }) => (
+                <li key={to}>
+                  <NavLink
+                    to={to}
+                    end={end}
+                    className={({ isActive }) =>
+                      `relative flex items-center gap-3 h-10 px-3 rounded-md text-sm transition-colors duration-150
+                       focus-visible:ring-offset-garage-chrome
+                       ${isActive
+                         ? 'bg-white/[0.07] text-white font-medium before:absolute before:left-0 before:top-2 before:bottom-2 before:w-[3px] before:rounded-r before:bg-brand-600'
+                         : 'text-gray-400 hover:text-white hover:bg-white/[0.04]'}`
+                    }
+                  >
+                    <Icon size={17} strokeWidth={1.75} aria-hidden="true" />
+                    <span>{label}</span>
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
       </nav>
 
-      {/* Footer */}
-      <div className="px-4 py-3 border-t border-garage-border">
-        <p className="text-xs text-garage-muted text-center">Auto Repair Service v1.0</p>
+      <div className="px-5 py-4 border-t border-white/[0.06] flex items-center justify-between">
+        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-gray-500">Garage MS</span>
+        <span className="font-mono text-[10px] text-gray-500">v1.0</span>
       </div>
     </aside>
   )

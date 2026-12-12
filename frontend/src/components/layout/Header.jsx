@@ -1,46 +1,45 @@
-import { Bell, Search, Plus } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { format } from 'date-fns'
+import { th } from 'date-fns/locale'
 
-const PAGE_TITLES = {
-  '/':            { title: 'Dashboard', subtitle: 'ภาพรวมงานในอู่' },
-  '/jobs':        { title: 'งานซ่อม',  subtitle: 'รายการ Job Order ทั้งหมด' },
-  '/vehicles':    { title: 'รถยนต์',   subtitle: 'ข้อมูลรถในระบบ' },
-  '/customers':   { title: 'ลูกค้า',   subtitle: 'ข้อมูลลูกค้าทั้งหมด' },
-  '/technicians': { title: 'ช่าง',     subtitle: 'รายชื่อช่างในอู่' },
-  '/documents':   { title: 'เอกสาร',  subtitle: 'เอกสารและใบเสร็จ' },
-  '/settings':    { title: 'ตั้งค่า',  subtitle: 'การตั้งค่าระบบ' },
-}
+const PAGES = [
+  ['/jobs/new',    'รับรถใหม่',     'บันทึกใบรับรถและข้อมูลลูกค้า'],
+  ['/jobs/',       'ใบสั่งงาน',     'รายละเอียดงานซ่อม'],
+  ['/jobs',        'งานซ่อม',       'Job Order ทั้งหมด'],
+  ['/vehicles/',   'ประวัติรถ',     'งานซ่อมและรูปภาพของรถคันนี้'],
+  ['/vehicles',    'รถยนต์',        'ทะเบียนรถในระบบ'],
+  ['/customers',   'ลูกค้า',        'รายชื่อและข้อมูลติดต่อ'],
+  ['/technicians', 'ช่าง',          'ทีมช่างในอู่'],
+  ['/documents',   'เอกสาร',        'ใบเสร็จและใบรับรถออก'],
+  ['/settings',    'ตั้งค่า',        'ข้อมูลร้านและการตั้งค่าระบบ'],
+]
 
 export default function Header() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
-  const page = PAGE_TITLES[pathname] || { title: 'Auto Repair', subtitle: '' }
+  const [, title, subtitle] = pathname === '/'
+    ? [null, 'ภาพรวมอู่', 'รถที่อยู่ในอู่ตอนนี้ แยกตามขั้นตอน']
+    : PAGES.find(([p]) => pathname.startsWith(p)) || [null, 'Auto Repair', '']
 
   return (
-    <header className="h-16 bg-white border-b border-garage-border px-6 flex items-center justify-between shrink-0">
-      {/* Title */}
-      <div>
-        <h1 className="text-lg font-bold text-garage-text leading-tight">{page.title}</h1>
-        <p className="text-xs text-garage-muted">{page.subtitle}</p>
+    <header className="h-16 shrink-0 bg-white border-b border-garage-border px-6 flex items-center justify-between gap-6">
+      <div className="min-w-0">
+        <h1 className="text-[19px] font-semibold text-gray-950 leading-tight truncate">{title}</h1>
+        {subtitle && <p className="text-xs text-gray-500 truncate">{subtitle}</p>}
       </div>
 
-      {/* Actions */}
-      <div className="flex items-center gap-2">
-        <button className="btn-ghost p-2 rounded-lg">
-          <Search size={18} />
-        </button>
-        <button className="btn-ghost p-2 rounded-lg relative">
-          <Bell size={18} />
-          <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-brand-700 rounded-full" />
-        </button>
-        <div className="w-px h-6 bg-garage-border mx-1" />
-        <button
-          onClick={() => navigate('/jobs/new')}
-          className="btn-primary flex items-center gap-2 text-sm py-2 px-3"
-        >
-          <Plus size={16} strokeWidth={2.5} />
-          รับรถใหม่
-        </button>
+      <div className="flex items-center gap-4 shrink-0">
+        <p className="hidden lg:block text-right leading-tight">
+          <span className="block eyebrow">{format(new Date(), 'EEEE', { locale: th })}</span>
+          <span className="text-sm text-gray-700">{format(new Date(), 'd MMMM yyyy', { locale: th })}</span>
+        </p>
+        {pathname !== '/jobs/new' && (
+          <button onClick={() => navigate('/jobs/new')} className="btn-primary text-sm h-10">
+            <Plus size={16} strokeWidth={2.5} aria-hidden="true" />
+            รับรถใหม่
+          </button>
+        )}
       </div>
     </header>
   )
