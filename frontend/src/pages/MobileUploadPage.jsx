@@ -96,10 +96,10 @@ export default function MobileUploadPage() {
     <div style={{ minHeight: '100dvh' }} className="bg-garage-bg flex flex-col">
 
       {/* ── Header: the car this upload belongs to ─────────── */}
-      <header className="relative overflow-hidden bg-garage-chrome bg-tread text-white px-5 pt-5 pb-6 shrink-0">
-        <CarProfile className="absolute -right-10 bottom-1 w-56 text-white/[0.07]" strokeWidth={3} />
+      <header className="relative overflow-hidden bg-garage-chrome bg-perforated text-garage-ivory px-5 pt-5 pb-6 shrink-0">
+        <CarProfile className="absolute -right-8 bottom-2 w-60 text-brand-400/30" strokeWidth={1.25} />
         <div className="relative max-w-lg mx-auto">
-          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-gray-400 truncate">
+          <p className="text-[10.5px] uppercase tracking-label text-brand-400 truncate">
             {shop?.shop_name || 'Auto Repair Service'}
           </p>
           <div className="mt-3 flex items-center gap-3">
@@ -148,7 +148,7 @@ export default function MobileUploadPage() {
           </h2>
           <button
             onClick={() => cameraRef.current?.click()}
-            className="w-full h-16 rounded-xl bg-brand-700 active:bg-brand-800 text-white shadow-brand
+            className="w-full h-16 rounded-xl bg-gray-900 active:bg-gray-800 text-garage-ivory shadow-[inset_0_-2px_0_0_#C6A15C]
                        flex items-center justify-center gap-3 text-base font-semibold transition-colors"
           >
             <Camera size={24} strokeWidth={1.8} aria-hidden="true" />
@@ -194,7 +194,7 @@ export default function MobileUploadPage() {
                 <div key={item.id} className="relative aspect-square rounded-md overflow-hidden bg-gray-200">
                   <img src={item.url} alt="" className="w-full h-full object-cover" />
                   <div className={`absolute inset-0 flex items-center justify-center
-                    ${item.status === 'uploading' ? 'bg-black/45' : item.status === 'error' ? 'bg-brand-800/60' : ''}`}>
+                    ${item.status === 'uploading' ? 'bg-black/45' : item.status === 'error' ? 'bg-red-800/60' : ''}`}>
                     {item.status === 'uploading' && <Loader2 size={20} className="text-white animate-spin" aria-label="กำลังส่ง" />}
                     {item.status === 'error'     && <XCircle size={20} className="text-white" aria-label="ส่งไม่สำเร็จ" />}
                   </div>

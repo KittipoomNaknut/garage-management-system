@@ -145,7 +145,7 @@ function createLoadingWindow() {
     alwaysOnTop: true,
     center: true,
     webPreferences: { contextIsolation: true },
-    backgroundColor: '#161615',
+    backgroundColor: '#15130F',
   })
 
   const html = `
@@ -154,7 +154,7 @@ function createLoadingWindow() {
     <head><meta charset="UTF-8" /><style>
       * { margin:0; padding:0; box-sizing:border-box; }
       body {
-        background: #161615; color: white; border-top: 3px solid #C42119;
+        background: #15130F; color: #EDE6D8; border-top: 2px solid #C6A15C;
         font-family: 'Segoe UI', 'Leelawadee UI', Tahoma, sans-serif;
         display: flex; flex-direction: column;
         align-items: center; justify-content: center;

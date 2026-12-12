@@ -134,7 +134,7 @@ export default function PhotoSection({ jobId, defaultTab = 'before_repair' }) {
               onClick={() => setActiveTab(type)}
               className={`shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-all
                 ${active
-                  ? 'bg-brand-700 text-white border-transparent shadow-brand'
+                  ? 'bg-gray-900 text-white border-transparent'
                   : 'bg-white text-gray-500 border-garage-border hover:border-brand-200 hover:text-brand-700'}`}
             >
               {PHOTO_TYPE_LABELS[type]}

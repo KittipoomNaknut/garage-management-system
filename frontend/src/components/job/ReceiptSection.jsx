@@ -402,7 +402,7 @@ export default function ReceiptSection({ jobId, job, customer, onRefresh }) {
             href={pdfApi.receiptUrl(jobId)}
             target="_blank" rel="noreferrer"
             className="flex items-center gap-1.5 text-sm font-medium text-white
-                       bg-brand-700 hover:bg-brand-800 rounded-lg px-3 py-1.5 transition-colors"
+                       bg-gray-900 hover:bg-gray-800 rounded-lg px-3 py-1.5 transition-colors"
           >
             <Download size={14} /> PDF ใบเสร็จ
           </a>

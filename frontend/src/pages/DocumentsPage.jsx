@@ -61,8 +61,8 @@ function DocRow({ job, navigate }) {
               target="_blank"
               rel="noreferrer"
               title="ดาวน์โหลดใบรับรถออก"
-              className="flex items-center gap-1 text-xs text-white bg-brand-700
-                         hover:bg-brand-800 rounded-lg px-2.5 py-1.5 transition-colors"
+              className="flex items-center gap-1 text-xs text-white bg-gray-900
+                         hover:bg-gray-800 rounded-lg px-2.5 py-1.5 transition-colors"
             >
               <Download size={12} /> ใบรับรถออก
             </a>
@@ -148,7 +148,7 @@ export default function DocumentsPage() {
               onClick={() => { setStatusFilter(s.value); setPage(1) }}
               className={`px-3 py-2 rounded-lg text-xs font-medium transition-colors
                 ${statusFilter === s.value
-                  ? 'bg-brand-700 text-white'
+                  ? 'bg-gray-900 text-white'
                   : 'bg-white border border-gray-200 text-gray-600 hover:border-brand-300 hover:text-brand-700'}`}
             >
               {s.label}

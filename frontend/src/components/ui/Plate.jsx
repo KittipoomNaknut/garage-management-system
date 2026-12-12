@@ -13,7 +13,7 @@ export default function Plate({ number, province, size = 'md', className = '' })
                   border-[1.5px] border-gray-900 shadow-[inset_0_0_0_2px_#fff,inset_0_0_0_3px_#1B1B19] ${s.box} ${className}`}
       aria-label={`ทะเบียน ${number || '-'}${province ? ` ${province}` : ''}`}
     >
-      <span className={`font-display font-bold leading-tight tracking-wide whitespace-nowrap ${s.num}`}>
+      <span className={`font-plate font-bold leading-tight tracking-wide whitespace-nowrap ${s.num}`}>
         {number || '—'}
       </span>
       {province && (

@@ -1,13 +1,13 @@
 /* Self-hosted OFL fonts — works offline inside Electron, no request to Google */
+@import '@fontsource/ibm-plex-sans-thai/300.css';
 @import '@fontsource/ibm-plex-sans-thai/400.css';
 @import '@fontsource/ibm-plex-sans-thai/500.css';
 @import '@fontsource/ibm-plex-sans-thai/600.css';
-@import '@fontsource/ibm-plex-sans-thai/700.css';
-@import '@fontsource/bai-jamjuree/500.css';
-@import '@fontsource/bai-jamjuree/600.css';
+@import '@fontsource/trirong/300.css';
+@import '@fontsource/trirong/400.css';
+@import '@fontsource/trirong/500.css';
 @import '@fontsource/bai-jamjuree/700.css';
 @import '@fontsource/ibm-plex-mono/400.css';
-@import '@fontsource/ibm-plex-mono/500.css';
 
 @tailwind base;
 @tailwind components;
@@ -17,20 +17,19 @@
   * { box-sizing: border-box; }
   html {
     @apply font-sans antialiased;
-    font-feature-settings: "tnum" 1;            /* aligned figures in tables & totals */
+    font-feature-settings: "tnum" 1;
   }
   body { @apply bg-garage-bg text-garage-text; }
-  h1, h2, h3 { @apply font-display tracking-tight; }
+  h1, h2, h3 { @apply font-serif font-normal tracking-[-0.01em]; }
 
-  :focus-visible { @apply outline-none ring-2 ring-brand-700 ring-offset-2 ring-offset-white; }
-  button, a, [role="button"], select, label[for] { cursor: pointer; }
+  :focus-visible { @apply outline-none ring-1 ring-gray-900 ring-offset-2 ring-offset-garage-bg; }
+  button, a, [role="button"], [role="link"], select, label[for] { cursor: pointer; }
   button:disabled { cursor: not-allowed; }
 
-  ::selection { @apply bg-brand-700 text-white; }
+  ::selection { @apply bg-brand-200 text-gray-950; }
   ::-webkit-scrollbar { width: 8px; height: 8px; }
   ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb { @apply bg-gray-300 rounded-full border-2 border-solid border-transparent bg-clip-padding; }
-  ::-webkit-scrollbar-thumb:hover { @apply bg-gray-400; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -38,51 +37,65 @@
 }
 
 @layer components {
-  /* ── Buttons ─────────────────────────────────────────── */
+  /* ── Buttons ── ink with a champagne trim line, like a chrome strip on paintwork */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 bg-brand-700 hover:bg-brand-800 text-white
-           font-semibold px-4 py-2 rounded-lg shadow-brand transition-colors duration-150
-           active:translate-y-px disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 bg-gray-900 hover:bg-gray-800 text-garage-ivory
+           font-medium tracking-wide px-5 py-2 rounded-lg transition-colors duration-200
+           shadow-[inset_0_-2px_0_0_#C6A15C] disabled:opacity-50;
   }
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 bg-white hover:bg-gray-50 text-gray-800
-           font-medium px-4 py-2 rounded-lg border border-gray-300 transition-colors duration-150
-           active:translate-y-px disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 bg-transparent hover:bg-gray-100 text-gray-900
+           font-medium px-4 py-2 rounded-lg border border-gray-300 hover:border-gray-500
+           transition-colors duration-200 disabled:opacity-50;
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100
-           font-medium px-3 py-2 rounded-lg transition-colors duration-150;
+    @apply inline-flex items-center justify-center gap-2 text-gray-600 hover:text-gray-950 hover:bg-gray-100
+           font-medium px-3 py-2 rounded-lg transition-colors duration-200;
   }
 
-  /* ── Surfaces ────────────────────────────────────────── */
+  /* ── Surfaces ── */
   .card {
-    @apply bg-garage-surface rounded-xl border border-garage-border shadow-card;
+    @apply bg-garage-surface rounded-xl border border-gray-200/80 shadow-card;
   }
   .input {
-    @apply w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-900
-           placeholder:text-gray-400 transition-colors duration-150
+    @apply w-full bg-garage-surface border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-900
+           placeholder:text-gray-400 transition-colors duration-200
            hover:border-gray-400 focus:outline-none focus:border-gray-900 focus:ring-0;
   }
   .badge {
-    @apply inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-semibold whitespace-nowrap;
+    @apply inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm text-xs font-medium whitespace-nowrap;
   }
 
-  /* Small technical label, like a spec sheet heading */
+  /* Small-caps label with generous tracking — brochure spec-sheet style */
   .eyebrow {
-    @apply font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-gray-500;
+    @apply font-sans text-[10.5px] font-medium uppercase tracking-label text-gray-500;
   }
-  /* Instrument-cluster numerals */
+  /* Serif numerals for figures that matter */
   .numeral {
-    @apply font-display font-semibold tabular-nums tracking-tight;
+    @apply font-serif font-light tabular-nums;
   }
 
-  /* ── Hand-drawn patterns (original SVG, no external assets) ── */
-  /* tyre tread — chevrons, used very faintly on dark chrome */
-  .bg-tread {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cpath d='M0 12 7 4l7 8 7-8 7 8' fill='none' stroke='white' stroke-opacity='0.045' stroke-width='2'/%3E%3C/svg%3E");
+  /* ── Upholstery motifs (original CSS, no external assets) ── */
+  /* perforated leather — on ink surfaces */
+  .bg-perforated {
+    background-image: radial-gradient(rgba(237,230,216,0.07) 1px, transparent 1.4px);
+    background-size: 9px 9px;
   }
-  /* hazard hatching — overdue / attention */
+  /* stitched seam: a pressed groove with champagne stitching beside it */
+  .seam {
+    height: 5px;
+    background:
+      linear-gradient(rgba(26,23,20,0.10), rgba(26,23,20,0.10)) top / 100% 1px no-repeat,
+      repeating-linear-gradient(90deg, #C6A15C 0 6px, transparent 6px 10px) 0 4px / 100% 1px no-repeat;
+  }
+  .seam-v {
+    width: 5px;
+    background:
+      linear-gradient(rgba(237,230,216,0.06), rgba(237,230,216,0.06)) left / 1px 100% no-repeat,
+      repeating-linear-gradient(180deg, rgba(198,161,92,0.55) 0 6px, transparent 6px 10px) 4px 0 / 1px 100% no-repeat;
+  }
+  /* attention — a quiet oxblood wash, not a warning tape */
   .bg-hatch {
-    background-image: repeating-linear-gradient(-45deg, rgba(196,33,25,0.10) 0 6px, transparent 6px 12px);
+    background-color: #FBF1EF;
   }
 }

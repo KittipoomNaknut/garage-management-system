@@ -66,7 +66,7 @@ export default function ReceiptPrintModal({ job, customer, laborItems, partItems
           <h2 className="font-bold text-gray-800">ตัวอย่างใบเสร็จ</h2>
           <div className="flex items-center gap-2">
             <button onClick={handlePrint}
-              className="flex items-center gap-1.5 bg-brand-700 hover:bg-brand-800 text-white
+              className="flex items-center gap-1.5 bg-gray-900 hover:bg-gray-800 text-white
                          rounded-lg px-4 py-2 text-sm font-medium">
               <Printer size={15} /> พิมพ์
             </button>
@@ -192,7 +192,7 @@ export default function ReceiptPrintModal({ job, customer, laborItems, partItems
                 <span className={`font-mono ${row.red ? 'text-red-500' : ''}`}>{row.value}</span>
               </div>
             ))}
-            <div className="flex justify-between px-3 py-2.5 bg-brand-700 text-white font-bold">
+            <div className="flex justify-between px-3 py-2.5 bg-gray-900 text-white font-bold">
               <span>ยอดรวมทั้งสิ้น</span>
               <span className="font-mono text-base">{fmt(summary.grandTotal)}</span>
             </div>

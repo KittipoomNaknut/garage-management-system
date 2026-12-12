@@ -24,43 +24,48 @@ export default function Sidebar() {
   const shopName = shop?.shop_name || 'Auto Repair Service'
 
   return (
-    <aside className="w-[232px] shrink-0 h-screen bg-garage-chrome bg-tread text-gray-300 flex flex-col">
+    <aside className="relative w-[240px] shrink-0 h-screen bg-garage-chrome bg-perforated text-garage-ivory flex flex-col">
+      {/* stitched edge, like the seam on a leather seat */}
+      <div className="seam-v absolute right-1.5 top-0 bottom-0" aria-hidden="true" />
+
       {/* Identity */}
-      <div className="px-5 pt-6 pb-5">
-        <div className="flex items-center gap-3">
-          <span className="w-9 h-9 shrink-0 rounded-lg bg-brand-700 text-white grid place-items-center">
-            <RimMark size={20} />
-          </span>
-          <div className="min-w-0">
-            <p className="font-display font-semibold text-[15px] text-white leading-tight truncate" title={shopName}>
-              {shopName}
-            </p>
-            <p className="text-[11px] text-gray-400 leading-tight mt-0.5">ระบบจัดการอู่ซ่อมรถ</p>
-          </div>
-        </div>
+      <div className="px-6 pt-8 pb-7">
+        <span className="w-10 h-10 rounded-full border border-brand-400/60 text-brand-400 grid place-items-center">
+          <RimMark size={22} />
+        </span>
+        <p className="mt-4 font-serif text-[19px] leading-snug text-garage-ivory" title={shopName}>
+          {shopName}
+        </p>
+        <p className="mt-1 text-[10.5px] uppercase tracking-label text-gray-400">Service Atelier</p>
       </div>
 
+      <div className="mx-6 h-px bg-garage-ivory/10" aria-hidden="true" />
+
       {/* Navigation */}
-      <nav className="flex-1 px-3 overflow-y-auto" aria-label="เมนูหลัก">
+      <nav className="flex-1 px-3 pt-6 overflow-y-auto" aria-label="เมนูหลัก">
         {GROUPS.map(group => (
-          <div key={group.label} className="mb-5">
-            <p className="px-3 mb-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-gray-500">{group.label}</p>
-            <ul className="space-y-px">
+          <div key={group.label} className="mb-6">
+            <p className="px-3 mb-2 text-[10px] uppercase tracking-label text-gray-500">{group.label}</p>
+            <ul>
               {group.items.map(({ to, icon: Icon, label, end }) => (
                 <li key={to}>
                   <NavLink
                     to={to}
                     end={end}
                     className={({ isActive }) =>
-                      `relative flex items-center gap-3 h-10 px-3 rounded-md text-sm transition-colors duration-150
+                      `group relative flex items-center gap-3 h-10 px-3 text-[14px] transition-colors duration-200
                        focus-visible:ring-offset-garage-chrome
-                       ${isActive
-                         ? 'bg-white/[0.07] text-white font-medium before:absolute before:left-0 before:top-2 before:bottom-2 before:w-[3px] before:rounded-r before:bg-brand-600'
-                         : 'text-gray-400 hover:text-white hover:bg-white/[0.04]'}`
+                       ${isActive ? 'text-brand-400' : 'text-gray-400 hover:text-garage-ivory'}`
                     }
                   >
-                    <Icon size={17} strokeWidth={1.75} aria-hidden="true" />
-                    <span>{label}</span>
+                    {({ isActive }) => (
+                      <>
+                        <Icon size={16} strokeWidth={1.5} aria-hidden="true" />
+                        <span>{label}</span>
+                        <span aria-hidden="true"
+                          className={`ml-auto h-px bg-brand-400 transition-all duration-300 ${isActive ? 'w-5' : 'w-0 group-hover:w-2 group-hover:bg-gray-500'}`} />
+                      </>
+                    )}
                   </NavLink>
                 </li>
               ))}
@@ -69,9 +74,8 @@ export default function Sidebar() {
         ))}
       </nav>
 
-      <div className="px-5 py-4 border-t border-white/[0.06] flex items-center justify-between">
-        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-gray-500">Garage MS</span>
-        <span className="font-mono text-[10px] text-gray-500">v1.0</span>
+      <div className="px-6 py-5">
+        <p className="text-[10px] uppercase tracking-label text-gray-500">Garage Management · v1.0</p>
       </div>
     </aside>
   )

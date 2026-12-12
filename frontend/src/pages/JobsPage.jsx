@@ -87,7 +87,7 @@ export default function JobsPage() {
             onClick={() => setStatusTab(tab.key)}
             className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-150
               ${statusTab === tab.key
-                ? 'bg-brand-700 text-white shadow-brand'
+                ? 'bg-gray-900 text-white'
                 : 'bg-white text-gray-600 border border-garage-border hover:border-brand-200 hover:text-brand-700'}`}
           >
             {tab.label}

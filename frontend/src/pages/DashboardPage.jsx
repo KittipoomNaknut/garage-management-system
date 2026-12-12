@@ -31,80 +31,75 @@ export default function DashboardPage() {
   }, {})
   const total   = jobs.length
   const overdue = jobs.filter(j => daysInYard(j) > OVERDUE_DAYS).length
+  const fig = (n) => (loading ? '–' : n)
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-10">
       {error && (
-        <div role="alert" className="card border-brand-200 bg-brand-50 px-4 py-3 flex items-center gap-3 text-brand-800">
+        <div role="alert" className="flex items-center gap-3 border-l-2 border-red-700 bg-red-50 px-4 py-3 text-red-800">
           <AlertTriangle size={16} aria-hidden="true" />
-          <span className="text-sm font-medium">{error}</span>
+          <span className="text-sm">{error}</span>
         </div>
       )}
 
-      {/* Instrument strip */}
-      <section aria-label="สรุปงานในอู่" className="card grid grid-cols-2 lg:grid-cols-[1.2fr_repeat(4,1fr)_1fr] divide-x divide-y lg:divide-y-0 divide-garage-border overflow-hidden">
-        <div className="px-5 py-4 bg-gray-950 text-white">
-          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-gray-400">In the yard</p>
-          <p className="mt-1 flex items-baseline gap-1.5">
-            <span className="numeral text-4xl">{loading ? '–' : total}</span>
-            <span className="text-sm text-gray-400">คัน</span>
+      {/* Figures — set like a brochure spec table, no boxes */}
+      <section aria-label="สรุปงานในอู่" className="flex flex-wrap items-end gap-y-6">
+        <div className="pr-10 mr-10 border-r border-gray-300">
+          <p className="eyebrow">In our care</p>
+          <p className="mt-2 flex items-baseline gap-2">
+            <span className="numeral text-[72px] leading-[0.85] text-gray-950">{fig(total)}</span>
+            <span className="font-serif text-lg text-gray-600">คัน</span>
           </p>
-          <p className="text-xs text-gray-400 mt-0.5">รถที่อยู่ในอู่ตอนนี้</p>
         </div>
 
-        {ACTIVE_STATUSES.map(key => {
-          const cfg = JOB_STATUS[key]
-          const n = grouped[key]?.length ?? 0
-          return (
-            <div key={key} className="px-5 py-4">
-              <p className={`font-mono text-[11px] uppercase tracking-[0.08em] ${cfg.text}`}>{cfg.code}</p>
-              <p className="numeral text-3xl text-gray-950 mt-1">{loading ? '–' : n}</p>
-              <p className="text-xs text-gray-500">{cfg.label}</p>
-              {/* share of the yard, like a bar on a cluster display */}
-              <div className="mt-3 h-1 rounded-full bg-gray-100 overflow-hidden" aria-hidden="true">
-                <div className={`h-full ${cfg.bar} transition-[width] duration-500 ease-out`}
-                     style={{ width: total ? `${(n / total) * 100}%` : 0 }} />
+        <dl className="flex-1 grid grid-cols-2 md:grid-cols-5 gap-x-8 gap-y-6 min-w-[520px]">
+          {ACTIVE_STATUSES.map(key => {
+            const cfg = JOB_STATUS[key]
+            const n = grouped[key]?.length ?? 0
+            return (
+              <div key={key}>
+                <dt className="flex items-center gap-2 text-[13px] text-gray-600">
+                  <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot}`} aria-hidden="true" />
+                  {cfg.label}
+                </dt>
+                <dd className="numeral text-[40px] leading-none text-gray-950 mt-2">{fig(n)}</dd>
               </div>
-            </div>
-          )
-        })}
-
-        <div className={`px-5 py-4 ${overdue ? 'bg-hatch' : ''}`}>
-          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-brand-800">Over {OVERDUE_DAYS} days</p>
-          <p className={`numeral text-3xl mt-1 ${overdue ? 'text-brand-800' : 'text-gray-950'}`}>{loading ? '–' : overdue}</p>
-          <p className="text-xs text-gray-500">ค้างเกิน {OVERDUE_DAYS} วัน</p>
-        </div>
+            )
+          })}
+          <div>
+            <dt className="text-[13px] text-red-700">ค้างเกิน {OVERDUE_DAYS} วัน</dt>
+            <dd className={`numeral text-[40px] leading-none mt-2 ${overdue ? 'text-red-700' : 'text-gray-950'}`}>{fig(overdue)}</dd>
+          </div>
+        </dl>
       </section>
 
+      <div className="seam" aria-hidden="true" />
+
       {/* Board */}
-      <section aria-labelledby="board-title" className="space-y-3">
+      <section aria-labelledby="board-title" className="space-y-5">
         <div className="flex items-end justify-between">
           <div>
             <p className="eyebrow">Service board</p>
-            <h2 id="board-title" className="text-lg font-semibold text-gray-950">บอร์ดงานซ่อม</h2>
+            <h2 id="board-title" className="text-[22px] text-gray-950 mt-1">บอร์ดงานซ่อม</h2>
           </div>
-          <button
-            onClick={() => setRefreshAt(Date.now())}
-            disabled={loading}
-            className="btn-secondary text-sm h-9 px-3"
-          >
-            <RefreshCw size={14} className={loading ? 'animate-spin' : ''} aria-hidden="true" />
+          <button onClick={() => setRefreshAt(Date.now())} disabled={loading} className="btn-ghost text-sm h-9">
+            <RefreshCw size={14} strokeWidth={1.5} className={loading ? 'animate-spin' : ''} aria-hidden="true" />
             อัปเดต
           </button>
         </div>
 
-        <div className="overflow-x-auto pb-2">
-        <div className="grid grid-cols-4 gap-4 min-w-[1000px]">
-          {ACTIVE_STATUSES.map(status => (
-            <KanbanColumn
-              key={status}
-              status={status}
-              jobs={grouped[status] || []}
-              loading={loading}
-              onStatusChange={() => setRefreshAt(Date.now())}
-            />
-          ))}
-        </div>
+        <div className="overflow-x-auto pb-2 -mx-2 px-2">
+          <div className="grid grid-cols-4 gap-6 min-w-[1000px]">
+            {ACTIVE_STATUSES.map(status => (
+              <KanbanColumn
+                key={status}
+                status={status}
+                jobs={grouped[status] || []}
+                loading={loading}
+                onStatusChange={() => setRefreshAt(Date.now())}
+              />
+            ))}
+          </div>
         </div>
       </section>
     </div>

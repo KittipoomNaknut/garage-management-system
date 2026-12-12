@@ -1,29 +1,29 @@
-// Stage colours carry workshop meaning: steel = inspection, amber = waiting on parts,
-// ink blue = on the lift, green = flagged ready for the customer.
+// Stage colours: gunmetal = inspection, ochre = awaiting parts,
+// midnight blue = in the workshop, racing green = ready for the owner.
 export const JOB_STATUS = {
   waiting_inspect: {
-    label: 'รอตรวจสภาพ', code: 'INSPECT', order: 0,
-    color: 'bg-[#EEF1F4] text-status-inspect', dot: 'bg-status-inspect', bar: 'bg-status-inspect', text: 'text-status-inspect',
+    label: 'รอตรวจสภาพ', code: 'Inspection', order: 0,
+    color: 'bg-[#EFF0F1] text-status-inspect', dot: 'bg-status-inspect', bar: 'bg-status-inspect', text: 'text-status-inspect',
   },
   waiting_parts: {
-    label: 'รออะไหล่', code: 'PARTS', order: 1,
-    color: 'bg-[#FBF3E4] text-status-parts', dot: 'bg-[#D9961F]', bar: 'bg-[#D9961F]', text: 'text-status-parts',
+    label: 'รออะไหล่', code: 'Awaiting parts', order: 1,
+    color: 'bg-[#F7F0E1] text-status-parts', dot: 'bg-[#B8862A]', bar: 'bg-[#B8862A]', text: 'text-status-parts',
   },
   in_progress: {
-    label: 'กำลังซ่อม', code: 'ON LIFT', order: 2,
-    color: 'bg-[#EAF0FC] text-status-repair', dot: 'bg-status-repair', bar: 'bg-status-repair', text: 'text-status-repair',
+    label: 'กำลังซ่อม', code: 'In workshop', order: 2,
+    color: 'bg-[#ECEFF5] text-status-repair', dot: 'bg-status-repair', bar: 'bg-status-repair', text: 'text-status-repair',
   },
   waiting_pickup: {
-    label: 'รอลูกค้ารับ', code: 'READY', order: 3,
-    color: 'bg-[#E7F4EC] text-status-pickup', dot: 'bg-status-pickup', bar: 'bg-status-pickup', text: 'text-status-pickup',
+    label: 'รอลูกค้ารับ', code: 'Ready', order: 3,
+    color: 'bg-[#EAF1EC] text-status-pickup', dot: 'bg-status-pickup', bar: 'bg-status-pickup', text: 'text-status-pickup',
   },
   completed: {
-    label: 'เสร็จสิ้น', code: 'DONE', order: 4,
+    label: 'เสร็จสิ้น', code: 'Delivered', order: 4,
     color: 'bg-gray-100 text-gray-600', dot: 'bg-gray-400', bar: 'bg-gray-400', text: 'text-gray-600',
   },
   cancelled: {
-    label: 'ยกเลิก', code: 'VOID', order: 5,
-    color: 'bg-brand-50 text-brand-800', dot: 'bg-brand-600', bar: 'bg-brand-600', text: 'text-brand-800',
+    label: 'ยกเลิก', code: 'Void', order: 5,
+    color: 'bg-red-50 text-red-700', dot: 'bg-red-600', bar: 'bg-red-600', text: 'text-red-700',
   },
 }
 
