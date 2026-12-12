@@ -9,7 +9,7 @@
 
 <p>
   <img alt="Windows" src="https://img.shields.io/badge/Windows-desktop-202024?style=for-the-badge&logo=windows&logoColor=FFC81F">
-  <img alt="Offline" src="https://img.shields.io/badge/ใช้ได้แม้ไม่มีเน็ต-offline-202024?style=for-the-badge&labelColor=FFC81F&color=202024">
+  <img alt="Works offline" src="https://img.shields.io/badge/works-offline-202024?style=for-the-badge&labelColor=FFC81F">
   <img alt="License" src="https://img.shields.io/badge/license-PolyForm_Noncommercial-202024?style=for-the-badge">
 </p>
 <p>
@@ -30,12 +30,16 @@
 
 ## ทำไมต้อง Garage Management
 
-| | |
-|---|---|
-| **เห็นทุกคันในอู่ในหน้าเดียว** | บอร์ดงานแยกตามขั้น รอตรวจ → รออะไหล่ → กำลังซ่อม → รอรับรถ กดส่งต่อได้ในคลิกเดียว รถที่ค้างเกิน 7 วันขึ้นสีแดงให้เห็นทันที |
-| **ช่างถ่ายรูปจากมือถือได้เลย** | สแกน QR ที่หน้างาน แล้วถ่ายรูปเข้างานนั้นทันที ไม่ต้องส่งไลน์หรือโอนไฟล์ |
-| **3 โหมดสำหรับ 3 คนใช้** | หน้าร้าน ช่าง และจอทีวีในอู่ ใช้โปรแกรมเดียวกัน แต่ละเครื่องจำโหมดของตัวเอง |
-| **ข้อมูลอยู่ในเครื่องร้าน** | ไม่ต้องต่ออินเทอร์เน็ต ไม่มีเซิร์ฟเวอร์ภายนอก ข้อมูลลูกค้าไม่ออกจากร้าน |
+<table>
+  <tr>
+    <td width="50%" valign="top"><b>เห็นทุกคันในอู่ในหน้าเดียว</b><br>บอร์ดงานแยกตามขั้น รอตรวจ → รออะไหล่ → กำลังซ่อม → รอรับรถ กดส่งต่อได้ในคลิกเดียว รถที่ค้างเกิน 7 วันขึ้นสีแดงให้เห็นทันที</td>
+    <td width="50%" valign="top"><b>ช่างถ่ายรูปจากมือถือได้เลย</b><br>สแกน QR ที่หน้างาน แล้วถ่ายรูปเข้างานนั้นทันที ไม่ต้องส่งไลน์หรือโอนไฟล์</td>
+  </tr>
+  <tr>
+    <td valign="top"><b>3 โหมดสำหรับ 3 คนใช้</b><br>หน้าร้าน ช่าง และจอทีวีในอู่ ใช้โปรแกรมเดียวกัน แต่ละเครื่องจำโหมดของตัวเอง</td>
+    <td valign="top"><b>ข้อมูลอยู่ในเครื่องร้าน</b><br>ไม่ต้องต่ออินเทอร์เน็ต ไม่มีเซิร์ฟเวอร์ภายนอก ข้อมูลลูกค้าไม่ออกจากร้าน</td>
+  </tr>
+</table>
 
 ## ภาพหน้าจอ
 
@@ -57,12 +61,12 @@
     </td>
   </tr>
   <tr>
-    <td width="50%">
+    <td width="62%">
       <img src="docs/screenshots/modes.jpg" alt="เลือกโหมดการใช้งาน">
       <p align="center"><b>เลือกโหมด</b> · ตั้งครั้งเดียว เครื่องจำไว้ให้</p>
     </td>
-    <td width="50%" align="center">
-      <img src="docs/screenshots/mobile-upload.png" alt="อัปโหลดรูปจากมือถือ" width="62%">
+    <td width="38%" align="center">
+      <img src="docs/screenshots/mobile-upload.png" alt="อัปโหลดรูปจากมือถือ" width="72%">
       <p align="center"><b>มือถือ</b> · สแกน QR แล้วถ่ายรูปเข้างาน</p>
     </td>
   </tr>
